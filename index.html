@@ -1,0 +1,104 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#155950">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="こよみ家計簿">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<title>こよみ家計簿</title>
+<style>*{box-sizing:border-box}body{color:#203e39;background:#f7f7f1;margin:0;font:15px system-ui,sans-serif}main{max-width:600px;margin:auto;padding:24px 18px 120px}header,nav,footer,.row,.pair{justify-content:space-between;align-items:center;gap:10px;display:flex}button,input,select{font:inherit;color:inherit;background:#fff;border:none;border-radius:14px;min-width:0;padding:12px}button{cursor:pointer;font-weight:600}header strong{font-size:19px}header button{font-size:13px}nav{justify-content:center;margin:20px 0;font-size:18px;font-weight:700}nav button{background:0 0;padding:5px 20px;font-size:24px}article{color:#fff;background:#155950;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{width:44%;height:126px;position:absolute;top:0;right:0}h1{text-shadow:0 1px 4px #155950;overflow-wrap:anywhere;margin:6px 0 24px;font-size:clamp(24px,7vw,34px);position:relative}footer{border-top:1px solid #ffffff40;padding-top:16px}footer div{overflow-wrap:anywhere;width:50%}footer div+div{border-left:1px solid #ffffff40;padding-left:16px}footer b{margin-top:4px;font-size:18px;display:block}small{font-size:13px}h2{margin:26px 0 14px;font-size:17px}section{background:#fff;border-radius:20px;padding:18px}p{color:#627670;font-size:13px;line-height:1.8}.row{text-align:left;border-radius:0;width:100%;padding:14px 0}.row+.row{border-top:1px solid #eee}.row span{overflow-wrap:anywhere;flex:1}.row small{color:#70807c;margin-top:4px;font-weight:400;display:block}i{border-radius:50%;width:12px;height:12px;margin-right:8px;display:inline-block}.bar{border-radius:10px;height:12px;margin-bottom:16px;display:flex;overflow:hidden}.pair{margin:9px 0;font-size:14px}.green{color:#fff;background:#155950;padding:15px}#add{border-radius:28px;width:min(90%,530px);font-size:16px;position:fixed;bottom:22px;left:50%;transform:translate(-50%);box-shadow:0 5px 20px #15393233}dialog{width:min(94%,440px);color:inherit;background:#f7f7f1;border:0;border-radius:24px;padding:22px}dialog::backdrop{background:#102e2b66}form{gap:14px;display:grid}input,select,form>button{width:100%;display:block}input,select{margin-top:5px;font-size:16px}label{font-size:13px}#del{color:#bd4831}[hidden]{display:none}#empty{text-align:center;padding:22px 0}.plus{color:#138475}</style>
+  <script type="module" crossorigin src="./assets/index-VEzsXjhs.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CNrF96l8.css">
+</head><body><main><header><strong>◒ こよみ家計簿</strong><button id="exportBtn">⇩ 書き出し</button></header>
+<div class="switch"><button id="home" aria-pressed="true">記録する</button><button id="report" aria-pressed="false">収支を見る</button></div>
+<div id="periodTabs" class="switch" hidden><button id="monthTab">月間詳細</button><button id="periodTab">期間別集計</button></div>
+<section id="periodForm" hidden>
+<form id="dateForm">
+<div class="switch" id="presets"><button type="button" data-period="week">今週</button><button type="button" data-period="month">今月</button><button type="button" data-period="year">今年</button><button type="button" data-period="all">全記録</button></div>
+<div class="pair"><label>開始日<input type="date" id="fromDate" min="0001-01-01" max="9999-12-31" required></label>
+<label>終了日<input type="date" id="toDate" min="0001-01-01" max="9999-12-31" required></label></div>
+<div class="pair"><select id="unit" aria-label="集計単位"><option>日別</option><option>週別</option><option>月別</option><option>年別</option></select><button class="green">この期間で表示</button></div>
+</form></section>
+<nav id="monthNav"><button id="prev" aria-label="前月">‹</button><span id="month"></span><button id="next" aria-label="翌月">›</button></nav>
+<div id="tiles"></div>
+<div id="tools"><button id="manage">支出カテゴリ管理</button><button id="manageIncome">収入カテゴリ管理</button></div>
+<div id="incomeTools"><header><strong>収入を記録</strong><button id="addIncome">＋ 収入</button></header><div id="incomeTiles"></div></div>
+<button id="plans">繰り返しの予定</button>
+<div class="pair"><select id="display" aria-label="端数の表示"><option>切り捨て額で表示</option><option>＋49.5円で表示</option></select><select id="scope" aria-label="集計範囲"><option>推定・予定込み</option><option>記録済みのみ</option></select></div>
+<article><svg viewBox="0 0 160 126" preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+<circle cx="115" cy="45" r="23" fill="#ffcf85"/><path d="M0 126Q75 45 160 68V126" fill="#438b78"/><path d="M68 100V73L88 56 108 73V100" fill="#ffe9bf"/><path d="M60 75L88 50 116 75" fill="#ed946f"/><path d="M83 100V82H93V100" fill="#995237"/><path d="M125 96L138 49 151 96M35 108L46 72 57 108" fill="#103f39"/><path d="M0 126Q86 81 160 102V126" fill="#72ad89"/><path d="M38 126Q108 113 160 81V126" fill="#287161"/><path d="M47 37q5 0 8 5 2-5 8-5M64 24q4 0 6 4 2-4 6-4" stroke="#fff" fill="none"/></svg>
+<small id="caption">月末の収支見込み</small><h1 id="balance"></h1><footer><div><small>↙ 収入</small><b id="income"></b></div><div><small>↗ 支出</small><b id="expense"></b></div></footer></article>
+<div id="analysis" hidden>
+<div id="periodResults" hidden><h2 id="periodHeading"></h2><section>
+<strong id="rangeTitle"></strong><p>期間をタップすると明細を確認できます。</p>
+<div id="buckets"></div><div class="pair"><button id="newer">‹ 新しい期間</button><small id="pageLabel"></small><button id="older">古い期間 ›</button></div>
+</section></div>
+<div id="monthDetails">
+<h2>貯金目標と使える金額</h2>
+<section id="planning">
+<label class="pair">この月の貯金目標（円）<input id="goal" inputmode="numeric" maxlength="12" placeholder="0"></label>
+<div id="allowance" aria-live="polite"></div>
+<p id="basis"></p>
+<details id="quality"><summary>定期支出の推定精度</summary>
+<div id="estimates"></div>
+<p>入力日数と日ごとのばらつきから見た目安です。曜日の偏りなどによる誤差は測れません。</p>
+<details><summary>判定の基準</summary><p>同日の定期支出を合算し、標準偏差を平均で割ってばらつきを求めます。10日以上でばらつき25%以下なら「高」、4日以上で50%以下なら「中」、それ以外は「低」。未入力の予定日がなければ判定しません。追加日数は現在のばらつきが続く場合の目安です。</p></details>
+</details>
+<details id="simulation"><summary>支出シミュレーション</summary>
+<div class="pair"><select id="frequency" aria-label="追加支出の頻度"><option>毎月</option><option>今回のみ</option><option>毎年</option></select>
+<label>追加支出（円）<input id="cost" inputmode="numeric" maxlength="12" placeholder="例 3000"></label></div>
+<div id="comparison" aria-live="polite"></div>
+<p>選択月の収支が続くと仮定した単純計算です。初回は選択月に計上します。家計簿には保存されません。</p>
+</details></section>
+<h2>収支カレンダー</h2>
+<section id="calendar">
+<div id="days"></div>
+<p>● 収入　<span>● 支出</span>　<span>○ 推定支出</span></p>
+<div id="daily"></div>
+</section>
+<div class="pair"><h2>月初からの累計</h2><select id="series" aria-label="累計の種類"><option>収支</option><option>支出</option><option>収入</option></select></div>
+<section id="curve"></section>
+<h2>選択月の収支</h2><section id="metrics"></section>
+<h2>6か月の推移</h2><section id="trend"></section>
+</div><h2>収入の内訳</h2><section id="sources"></section>
+</div>
+<h2>支出の内訳</h2><div id="ring" hidden></div><section id="chart"></section>
+<div class="pair"><h2>記録済みの明細</h2><select id="filter" aria-label="明細の絞り込み"></select></div><section id="list"></section>
+<p>記録はこの端末内に保存されます。アプリの削除やサイトデータの消去前に明細を書き出してください。</p>
+<p id="offline" role="status"></p>
+<p id="iosGuide" hidden>iPhoneではSafariの共有メニューから「ホーム画面に追加」を選び、追加したアイコンから開いて記録を始めてください。</p>
+</main>
+<dialog id="planner"><header><strong>繰り返しの予定</strong><button aria-label="閉じる">×</button></header>
+<p>日付が来たら自動で記録します。アプリを閉じていた間の分は次に開いたときに反映します。予定は平均の計算に含みません。</p>
+<button id="newPlan" class="green">＋ 予定を追加</button>
+<div id="rules"></div></dialog>
+<dialog id="ruleDialog"><form id="ruleForm">
+<header><strong>繰り返し設定</strong><button aria-label="閉じる">×</button></header>
+<div class="pair"><label>種類<select id="ruleKind"><option>支出</option><option>収入</option></select></label>
+<label>カテゴリ<select id="ruleCategory"></select></label></div>
+<label>金額（円）<span id="ruleMoney"><input required inputmode="numeric" id="ruleAmount" placeholder="0"><b id="zeros">00</b></span></label>
+<label><input type="checkbox" id="precise"> 1円単位で入力（補正なし）</label>
+<label>繰り返し<select id="repeat"><option>毎月</option><option>毎月末</option><option>毎週</option><option>毎日</option><option>毎年</option><option>日数指定</option></select></label>
+<label id="dayField" hidden>間隔（日ごと）<input type="number" min="1" max="3650000" step="1" required inputmode="numeric" id="stepDays" placeholder="例 3"></label>
+<label>開始日<input type="date" id="start" required max="9999-12-31"></label>
+<label>終了日（任意・当日を含む）<input type="date" id="end" max="9999-12-31"></label>
+<label>メモ<input id="ruleMemo" maxlength="100" placeholder="家賃、給料日など"></label>
+<small id="preview"></small>
+<button class="green">予定を保存</button><button id="stopRule" type="button">今後の予定を削除</button>
+</form></dialog>
+<dialog id="manager"><header><strong>カテゴリ管理</strong><button aria-label="閉じる">×</button></header>
+<form id="createCategory">
+<select id="group" aria-label="カテゴリの種類"><option>支出</option><option>収入</option></select>
+<div class="pair"><input id="newName" placeholder="新しいカテゴリ名" maxlength="16" required aria-label="カテゴリ名"><button class="green">追加</button></div></form>
+<p>削除すると入力候補から外れます。過去の記録と集計は残り、いつでも復元できます。</p>
+<small>名前の左の色をタップして変更できます。</small><div id="catalog"></div></dialog>
+<dialog id="editor"><form id="entry"><header><strong id="title"></strong><button type="button" aria-label="閉じる">×</button></header>
+<label>金額<div id="money"><input required id="amount" inputmode="numeric" placeholder="0"><span id="suffix">00</span>円</div></label>
+<label><input type="checkbox" id="exact"> 1円単位で入力（補正なし）</label>
+<div class="pair"><label>カテゴリ<select id="category"></select></label><label id="modeLabel">区分<select id="mode"><option>定期</option><option>異常</option></select></label></div>
+<label id="period">定期支出の間隔<select id="interval"><option value="1">毎日</option><option value="7">毎週</option><option value="14">隔週</option><option value="0">毎月</option></select></label>
+<p id="hint"></p>
+<label>日付<input required id="date" type="date" min="0001-01-01" max="9999-12-31"></label>
+<label>メモ<input id="memo" maxlength="100" placeholder="お店や用途など"></label>
+<button class="green">保存する</button><button id="del" type="button">削除する</button></form></dialog>
+<dialog id="output"><form id="download"><header><strong>書き出し</strong><button type="button" aria-label="閉じる">×</button></header><select id="range" aria-label="期間"><option></option><option>全期間</option></select><select id="format" aria-label="形式"><option>Excel（.xlsx）</option><option>CSV（.csv）</option></select><button class="green">ダウンロード</button></form></dialog></body></html>
