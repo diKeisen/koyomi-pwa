@@ -7,9 +7,9 @@
 <link rel="icon" href="./icon-192.png">
 <title>こよみ家計簿</title>
 <style>*{box-sizing:border-box}body{color:#203e39;background:#f7f7f1;margin:0;font:15px system-ui,sans-serif}main{max-width:600px;margin:auto;padding:24px 18px 120px}header,nav,footer,.row,.pair{justify-content:space-between;align-items:center;gap:10px;display:flex}button,input,select{font:inherit;color:inherit;background:#fff;border:none;border-radius:14px;min-width:0;padding:12px}button{cursor:pointer;font-weight:600}header strong{font-size:19px}header button{font-size:13px}nav{justify-content:center;margin:20px 0;font-size:18px;font-weight:700}nav button{background:0 0;padding:5px 20px;font-size:24px}article{color:#fff;background:#155950;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{width:44%;height:126px;position:absolute;top:0;right:0}h1{text-shadow:0 1px 4px #155950;overflow-wrap:anywhere;margin:6px 0 24px;font-size:clamp(24px,7vw,34px);position:relative}footer{border-top:1px solid #ffffff40;padding-top:16px}footer div{overflow-wrap:anywhere;width:50%}footer div+div{border-left:1px solid #ffffff40;padding-left:16px}footer b{margin-top:4px;font-size:18px;display:block}small{font-size:13px}h2{margin:26px 0 14px;font-size:17px}section{background:#fff;border-radius:20px;padding:18px}p{color:#627670;font-size:13px;line-height:1.8}.row{text-align:left;border-radius:0;width:100%;padding:14px 0}.row+.row{border-top:1px solid #eee}.row span{overflow-wrap:anywhere;flex:1}.row small{color:#70807c;margin-top:4px;font-weight:400;display:block}i{border-radius:50%;width:12px;height:12px;margin-right:8px;display:inline-block}.bar{border-radius:10px;height:12px;margin-bottom:16px;display:flex;overflow:hidden}.pair{margin:9px 0;font-size:14px}.green{color:#fff;background:#155950;padding:15px}#add{border-radius:28px;width:min(90%,530px);font-size:16px;position:fixed;bottom:22px;left:50%;transform:translate(-50%);box-shadow:0 5px 20px #15393233}dialog{width:min(94%,440px);color:inherit;background:#f7f7f1;border:0;border-radius:24px;padding:22px}dialog::backdrop{background:#102e2b66}form{gap:14px;display:grid}input,select,form>button{width:100%;display:block}input,select{margin-top:5px;font-size:16px}label{font-size:13px}#del{color:#bd4831}[hidden]{display:none}#empty{text-align:center;padding:22px 0}.plus{color:#138475}</style>
-  <script type="module" crossorigin src="./assets/index-Dzo0e4wD.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DdxmNiYG.css">
-</head><body><main><header><strong>◒ こよみ家計簿</strong><button id="customize">画面設定</button><button id="exportBtn">⇩ 書き出し</button></header>
+  <script type="module" crossorigin src="./assets/index-DZ6TNA3E.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D4j6cDwL.css">
+</head><body><main><header><strong>◒ こよみ家計簿</strong><button id="customize">画面設定</button><button id="exportBtn">入出力</button></header>
 <div class="switch"><button id="home" aria-pressed="true">記録する</button><button id="report" aria-pressed="false">収支を見る</button></div>
 <div id="periodTabs" class="switch" hidden><button id="monthTab">月間詳細</button><button id="periodTab">期間別集計</button></div>
 <section id="periodForm" hidden>
@@ -82,11 +82,12 @@
 <div id="accountList"></div></dialog>
 <dialog id="billDialog"><form id="billForm">
 <header><strong id="billTitle"></strong><button type="button" aria-label="閉じる">×</button></header>
-<label>取引先・内容<input id="party" required maxlength="100" placeholder="相手の名前や取引内容"></label>
+<label>取引先・内容（任意）<input id="party" maxlength="100" placeholder="相手の名前や取引内容"></label>
 <label>カテゴリ<select id="billCategory"></select></label>
 <label>請求金額（円）<span class="cash"><input id="billAmount" required inputmode="numeric" placeholder="0"><b id="billZeros">00</b></span></label>
 <label><input type="checkbox" id="billExact"> 1円単位で入力</label>
 <label>発生日<input type="date" id="issued" required></label>
+<label>メモ（任意）<input id="billMemo" maxlength="100" placeholder="請求番号、用途など"></label>
 <label>決済期限（任意）<input type="date" id="due"></label>
 <button class="green">保存する</button><button type="button" id="removeBill">削除する</button>
 </form></dialog>
@@ -96,6 +97,7 @@
 <label>決済額（円）<span class="cash"><input id="paymentAmount" required inputmode="numeric"><b id="paymentZeros">00</b></span></label>
 <label><input id="paymentExact" type="checkbox"> 1円単位で入力</label>
 <label>決済日<input type="date" id="paidOn" required></label>
+<label>決済メモ（任意）<input id="paymentMemo" maxlength="100" placeholder="振込方法など"></label>
 <button class="green">決済を記録</button><button type="button" id="undoPayment">この決済を取り消す</button>
 </form></dialog>
 <dialog id="planner"><header><strong>繰り返しの予定</strong><button aria-label="閉じる">×</button></header>
@@ -131,7 +133,12 @@
 <label id="period">定期支出の間隔<select id="interval"><option value="1">毎日</option><option value="7">毎週</option><option value="14">隔週</option><option value="0">毎月</option></select></label>
 <p id="hint"></p>
 <label><span id="dateCaption">日付</span><input required id="date" type="date" min="0001-01-01" max="9999-12-31"></label>
-<label><span id="memoCaption">メモ</span><input id="memo" maxlength="100" placeholder="お店や用途など"></label>
+<label id="entryPartyField" hidden>取引先・内容（任意）<input id="entryParty" maxlength="100" placeholder="相手の名前や取引内容"></label>
+<label>メモ（任意）<input id="memo" maxlength="100" placeholder="お店や用途など"></label>
 <label id="entryDueField" hidden>決済期限（任意）<input type="date" id="entryDue" max="9999-12-31" disabled></label>
 <button class="green" id="saveEntry">保存する</button><button id="del" type="button">削除する</button></form></dialog>
-<dialog id="output"><form id="download"><header><strong>書き出し</strong><button type="button" aria-label="閉じる">×</button></header><select id="range" aria-label="期間"><option></option><option>全期間</option></select><select id="format" aria-label="形式"><option>Excel（.xlsx）</option><option>CSV（.csv）</option></select><button class="green">ダウンロード</button></form></dialog></body></html>
+<dialog id="output"><form id="download"><header><strong>入出力</strong><button type="button" aria-label="閉じる">×</button></header><label id="importLabel">取り込み（CSV・Excel）<input id="importFile" type="file" accept=".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
+<small>確認後に明細・掛取引を追加します。既存の記録は上書きしません。</small>
+<strong>書き出し</strong>
+<select id="range" aria-label="期間"><option></option><option>全期間</option></select><select id="format" aria-label="形式"><option>Excel（.xlsx）</option><option>CSV（.csv）</option></select><small>掛取引と決済履歴を移すには「全期間」を選択してください。期間指定では収支明細のみを出力します。</small>
+<button class="green">ダウンロード</button></form></dialog></body></html>
