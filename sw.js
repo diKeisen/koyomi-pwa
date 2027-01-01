@@ -1,8 +1,8 @@
 const prefix='koyomi-pwa-'+self.registration.scope+'-'
-const name=prefix+'a2183d06fdad64a1'
-const files=["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-DZ6TNA3E.js","assets/index-D4j6cDwL.css"].map(path=>new URL(path,self.registration.scope).href)
+const name=prefix+'fc045dec1a8f1174'
+const files=["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-7rwQCss_.js","assets/index-CC11e3aV.css"].map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
- event.waitUntil(caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload',credentials:'omit'})))))
+ event.waitUntil(caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload',credentials:'omit'})))).then(()=>self.skipWaiting()))
 })
 self.addEventListener('activate',event=>{
  event.waitUntil((async()=>{
@@ -15,7 +15,7 @@ self.addEventListener('fetch',event=>{
  if(req.method!=='GET')return
  const url=new URL(req.url)
  url.hash='';url.search=''
- const key=url.href===self.registration.scope?files[0]:url.href
+ const key=url.href===self.registration.scope||url.href===self.registration.scope+'open.html'?files[0]:url.href
  if(!files.includes(key))return
  event.respondWith((async()=>{
   const cache=await caches.open(name)

@@ -7,8 +7,8 @@
 <link rel="icon" href="./icon-192.png">
 <title>こよみ家計簿</title>
 <style>*{box-sizing:border-box}body{color:#203e39;background:#f7f7f1;margin:0;font:15px system-ui,sans-serif}main{max-width:600px;margin:auto;padding:24px 18px 120px}header,nav,footer,.row,.pair{justify-content:space-between;align-items:center;gap:10px;display:flex}button,input,select{font:inherit;color:inherit;background:#fff;border:none;border-radius:14px;min-width:0;padding:12px}button{cursor:pointer;font-weight:600}header strong{font-size:19px}header button{font-size:13px}nav{justify-content:center;margin:20px 0;font-size:18px;font-weight:700}nav button{background:0 0;padding:5px 20px;font-size:24px}article{color:#fff;background:#155950;border-radius:24px;padding:24px;position:relative;overflow:hidden}svg{width:44%;height:126px;position:absolute;top:0;right:0}h1{text-shadow:0 1px 4px #155950;overflow-wrap:anywhere;margin:6px 0 24px;font-size:clamp(24px,7vw,34px);position:relative}footer{border-top:1px solid #ffffff40;padding-top:16px}footer div{overflow-wrap:anywhere;width:50%}footer div+div{border-left:1px solid #ffffff40;padding-left:16px}footer b{margin-top:4px;font-size:18px;display:block}small{font-size:13px}h2{margin:26px 0 14px;font-size:17px}section{background:#fff;border-radius:20px;padding:18px}p{color:#627670;font-size:13px;line-height:1.8}.row{text-align:left;border-radius:0;width:100%;padding:14px 0}.row+.row{border-top:1px solid #eee}.row span{overflow-wrap:anywhere;flex:1}.row small{color:#70807c;margin-top:4px;font-weight:400;display:block}i{border-radius:50%;width:12px;height:12px;margin-right:8px;display:inline-block}.bar{border-radius:10px;height:12px;margin-bottom:16px;display:flex;overflow:hidden}.pair{margin:9px 0;font-size:14px}.green{color:#fff;background:#155950;padding:15px}#add{border-radius:28px;width:min(90%,530px);font-size:16px;position:fixed;bottom:22px;left:50%;transform:translate(-50%);box-shadow:0 5px 20px #15393233}dialog{width:min(94%,440px);color:inherit;background:#f7f7f1;border:0;border-radius:24px;padding:22px}dialog::backdrop{background:#102e2b66}form{gap:14px;display:grid}input,select,form>button{width:100%;display:block}input,select{margin-top:5px;font-size:16px}label{font-size:13px}#del{color:#bd4831}[hidden]{display:none}#empty{text-align:center;padding:22px 0}.plus{color:#138475}</style>
-  <script type="module" crossorigin src="./assets/index-DZ6TNA3E.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-D4j6cDwL.css">
+  <script type="module" crossorigin src="./assets/index-7rwQCss_.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CC11e3aV.css">
 </head><body><main><header><strong>◒ こよみ家計簿</strong><button id="customize">画面設定</button><button id="exportBtn">入出力</button></header>
 <div class="switch"><button id="home" aria-pressed="true">記録する</button><button id="report" aria-pressed="false">収支を見る</button></div>
 <div id="periodTabs" class="switch" hidden><button id="monthTab">月間詳細</button><button id="periodTab">期間別集計</button></div>
@@ -66,6 +66,7 @@
 <div id="breakdownPanel"><h2>支出の内訳</h2><div id="ring" hidden></div><section id="chart"></section></div>
 <div id="historyPanel"><div class="pair"><h2>記録済みの明細</h2><select id="filter" aria-label="明細の絞り込み"></select></div><section id="list"></section></div></div>
 <p>記録はこの端末内に保存されます。アプリの削除やサイトデータの消去前に明細を書き出してください。</p>
+<button type="button" id="refreshApp">アプリの更新を確認</button>
 <p id="offline" role="status"></p>
 <p id="iosGuide" hidden>iPhoneではSafariの共有メニューから「ホーム画面に追加」を選び、追加したアイコンから開いて記録を始めてください。</p>
 </main>
@@ -133,7 +134,7 @@
 <label id="period">定期支出の間隔<select id="interval"><option value="1">毎日</option><option value="7">毎週</option><option value="14">隔週</option><option value="0">毎月</option></select></label>
 <p id="hint"></p>
 <label><span id="dateCaption">日付</span><input required id="date" type="date" min="0001-01-01" max="9999-12-31"></label>
-<label id="entryPartyField" hidden>取引先・内容（任意）<input id="entryParty" maxlength="100" placeholder="相手の名前や取引内容"></label>
+<details id="entryPartyField" hidden><summary>取引先・内容を追加（任意）</summary><input id="entryParty" aria-label="取引先・内容" maxlength="100" placeholder="空欄でも登録できます" disabled></details>
 <label>メモ（任意）<input id="memo" maxlength="100" placeholder="お店や用途など"></label>
 <label id="entryDueField" hidden>決済期限（任意）<input type="date" id="entryDue" max="9999-12-31" disabled></label>
 <button class="green" id="saveEntry">保存する</button><button id="del" type="button">削除する</button></form></dialog>
