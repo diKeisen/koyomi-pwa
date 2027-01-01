@@ -1,6 +1,6 @@
 const prefix='koyomi-pwa-'+self.registration.scope+'-'
-const name=prefix+'b07365a0a4188a7e'
-const files=["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-uPhiNRIe.js","assets/index-wMQ6as6P.css"].map(path=>new URL(path,self.registration.scope).href)
+const name=prefix+'dd29e60072e59a7b'
+const files=["index.html","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","assets/index-Dzo0e4wD.js","assets/index-DdxmNiYG.css"].map(path=>new URL(path,self.registration.scope).href)
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(name).then(cache=>cache.addAll(files.map(url=>new Request(url,{cache:'reload',credentials:'omit'})))))
 })
